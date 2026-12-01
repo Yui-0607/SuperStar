@@ -25,5 +25,5 @@ jobs:
         env:
           CHAOXING_USERNAME: ${{ secrets.18375323755 }}
           CHAOXING_PASSWORD: ${{ secrets.jyc060711J }}
-          CHAOXING_COURSE_LIST: ${{ secrets.244716915 }}
+          CHAOXING_COURSE_LIST: ${{ secrets.244716915&clazzid=159110955&cpi=410094627&enc=185e953ea342240ab527dd6e92c999f6&t=1796130502814&pageHeader=1&v=2&hideHead=0 }}
         run: python main.py -u "$CHAOXING_USERNAME" -p "$CHAOXING_PASSWORD" -l "$CHAOXING_COURSE_LIST"

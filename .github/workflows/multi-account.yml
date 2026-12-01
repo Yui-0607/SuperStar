@@ -52,3 +52,19 @@ jobs:
           true_list=正确,对,√,是
           false_list=错误,错,×,否,不对,不正确
           EOF
+
+      - name: 写入多账号配置
+        env:
+          ACCOUNTS_JSON: ${{ secrets.ACCOUNTS_JSON }}
+        run: printf '%s' "$ACCOUNTS_JSON" > accounts.json
+
+      - name: 多账号运行
+        run: python multi_run.py
+
+      - name: 上传运行记录
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runs
+          path: runs/**
+          if-no-files-found: ignore
